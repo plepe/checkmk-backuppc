@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+
+from cmk.agent_based.v2 import AgentSection, DiscoveryResult, CheckPlugin, Service, Result, State, Metric, check_levels
+
+def parse_backuppc(string_table):
+    parsed = {}
+    for pc, lastBackup, lastFullBackup, lastFullSize in section:
+        parsed[pc] = {
+            ageBackup: int(ageBackup),
+            ageFullBackup: int(ageFullBackup),
+            sizeFullBackup: int(sizeFullBackup),
+        }
+
+    return parsed
+
+def discover_backuppc(section) -> DiscoveryResult:
+    for pc in section:
+        yield Service(item=pc)
+
+def check_backuppc(item, section):
+    entry = section[item]
+
+    yield Metric('ageBackup', ageBackup)
+    yield Metric('ageFullBackup', ageFullBackup)
+    yield Metric('sizeFullBackup', sizeFullBackup)
+    yield Result(
+        state=State.OK,
+        summary="Last successful backup {:.1f} hours ago".format(ageBackup / 3600.0)
+    )
+
+agent_section_backuppc = AgentSection(
+    name = "backuppc",
+    parse_function = parse_backuppc,
+)
+
+check_plugin_backuppc = CheckPlugin(
+    name = "backuppc",
+    sections = ["backuppc"],
+    service_name = "BackupPC %s",
+    discovery_function = discover_backuppc,
+    check_function = check_backuppc,
+)
