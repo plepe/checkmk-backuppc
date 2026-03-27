@@ -4,11 +4,11 @@ from cmk.agent_based.v2 import AgentSection, DiscoveryResult, CheckPlugin, Servi
 
 def parse_backuppc(string_table):
     parsed = {}
-    for pc, lastBackup, lastFullBackup, lastFullSize in section:
+    for pc, ageBackup, ageFullBackup, sizeFullBackup in string_table:
         parsed[pc] = {
-            ageBackup: int(ageBackup),
-            ageFullBackup: int(ageFullBackup),
-            sizeFullBackup: int(sizeFullBackup),
+            'ageBackup': int(ageBackup),
+            'ageFullBackup': int(ageFullBackup),
+            'sizeFullBackup': int(sizeFullBackup),
         }
 
     return parsed
@@ -20,12 +20,12 @@ def discover_backuppc(section) -> DiscoveryResult:
 def check_backuppc(item, section):
     entry = section[item]
 
-    yield Metric('ageBackup', ageBackup)
-    yield Metric('ageFullBackup', ageFullBackup)
-    yield Metric('sizeFullBackup', sizeFullBackup)
+    yield Metric('ageBackup', entry['ageBackup'])
+    yield Metric('ageFullBackup', entry['ageFullBackup'])
+    yield Metric('sizeFullBackup', entry['sizeFullBackup'])
     yield Result(
         state=State.OK,
-        summary="Last successful backup {:.1f} hours ago".format(ageBackup / 3600.0)
+        summary="Last successful backup {:.1f} hours ago".format(entry['ageBackup'] / 3600.0)
     )
 
 agent_section_backuppc = AgentSection(
