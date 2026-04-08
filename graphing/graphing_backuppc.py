@@ -24,4 +24,4 @@ metric_backuppc_sizeFullBackup = Metric(
     title = Title("Size of last full backup"),
     unit = Unit(DecimalNotation("bytes")),
     color = "15/a",
-}
+)
