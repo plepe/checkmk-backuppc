@@ -9,6 +9,5 @@ On the monitoring server:
 ```sh
 REPO=/path/to/repo
 SITE=cvast
-ln -s $REPO/backuppc_metric.py /opt/omd/sites/$SITE/local/share/check_mk/web/plugins/metrics/backuppc_metric.py
-ln -s $REPO/backuppc.py /opt/omd/sites/$SITE/local/lib/python3/cmk/base/plugins/agent_based/backuppc.py
+ln -s $REPO/agent_based /opt/omd/sites/$SITE/local/lib/python3/cmk_addons/plugins/backuppc/agent_based
 ```
